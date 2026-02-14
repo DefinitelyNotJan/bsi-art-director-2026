@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Jan Lönnqvist · Art Director · BSI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #ffffff;
+    --teal: #0082a1;
+    --teal-light: #00a5c8;
+    --text: #1a1a1a;
+    --text-dim: rgba(0,0,0,0.6);
+    --text-muted: rgba(0,0,0,0.3);
+    --border: rgba(0,0,0,0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+#scroll-spacer { height: 1400vh; }
+
+#webgl {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+}
+
+.cursor {
+    position: fixed;
+    width: 24px;
+    height: 24px;
+    border: 1.5px solid var(--teal);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, background 0.3s, border-color 0.3s;
+}
+
+.cursor.hover {
+    width: 64px;
+    height: 64px;
+    background: rgba(0, 130, 161, 0.06);
+    border-color: var(--teal-light);
+}
+
+.cursor-dot {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    background: var(--teal);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+}
+
+#loader {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+#loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.loader-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--teal);
+    animation: loaderPulse 1.5s ease-in-out infinite;
+}
+
+.loader-bar {
+    width: 120px;
+    height: 2px;
+    background: rgba(0,130,161,0.15);
+    border-radius: 1px;
+    overflow: hidden;
+}
+
+.loader-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--teal);
+    animation: loaderFill 1.8s ease-in-out forwards;
+}
+
+@keyframes loaderPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes loaderFill { to { width: 100%; } }
+
+.tech-frame {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+}
+
+.corner {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    border-color: rgba(0,130,161,0.2);
+    border-style: solid;
+}
+
+.corner-tl { top: 20px; left: 20px; border-width: 2px 0 0 2px; }
+.corner-tr { top: 20px; right: 20px; border-width: 2px 2px 0 0; }
+.corner-bl { bottom: 20px; left: 20px; border-width: 0 0 2px 2px; }
+.corner-br { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
+
+.scan-line {
+    position: absolute;
+    left: 68px;
+    right: 68px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,130,161,0.06), transparent);
+    animation: scanMove 6s linear infinite;
+}
+
+@keyframes scanMove {
+    0% { top: 20px; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: calc(100% - 20px); opacity: 0; }
+}
+
+#sparkle-container {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.data-sparkle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--teal);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.08s;
+}
+
+.data-sparkle.on {
+    opacity: 1;
+    box-shadow: 0 0 6px 3px rgba(0,130,161,0.3), 0 0 20px 10px rgba(0,130,161,0.08);
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+}
+
+.nav-logo svg {
+    height: 28px;
+    width: auto;
+}
+
+.nav-links {
+    display: flex;
+    gap: 36px;
+}
+
+.nav-links a {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+    cursor: none;
+}
+
+.nav-links a:hover { color: var(--teal); }
+
+.zone {
+    position: fixed;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zone.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.zone-hero {
+    bottom: 14vh;
+    left: 6vw;
+    max-width: 600px;
+    transform: translateY(40px);
+}
+
+.zone-hero.active { transform: translateY(0); }
+
+.hero-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.hero-label::before {
+    content: '';
+    width: 36px;
+    height: 1.5px;
+    background: var(--teal);
+}
+
+.hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(56px, 10vw, 110px);
+    font-weight: 800;
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    margin-bottom: 24px;
+}
+
+.hero-name .outline {
+    -webkit-text-stroke: 1.5px var(--teal);
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-role {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-dim);
+    line-height: 1.7;
+    max-width: 540px;
+}
+
+.hero-role strong {
+    color: #000;
+    font-weight: 600;
+}
+
+.zone-side {
+    top: 50%;
+    max-width: 540px;
+    transform: translateY(-50%);
+}
+
+.zone-side.left {
+    left: 6vw;
+    transform: translateY(-50%) translateX(-60px);
+}
+
+.zone-side.left.active {
+    transform: translateY(-50%) translateX(0);
+}
+
+.zone-side.right {
+    right: 6vw;
+    text-align: right;
+    transform: translateY(-50%) translateX(60px);
+}
+
+.zone-side.right.active {
+    transform: translateY(-50%) translateX(0);
+}
+
+.zone-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.zone-side.right .zone-label { justify-content: flex-end; }
+
+.zone-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+}
+
+.zone-label.teal { color: var(--teal); }
+.zone-label.teal::before { background: var(--teal); }
+.zone-label.light { color: var(--teal-light); }
+.zone-label.light::before { background: var(--teal-light); }
+.zone-label.grad {
+    background: linear-gradient(90deg, var(--teal), var(--teal-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.zone-label.grad::before { background: linear-gradient(90deg, var(--teal), var(--teal-light)); }
+
+.zone-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+}
+
+.zone-text {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-dim);
+    line-height: 1.8;
+}
+
+.zone-text .hl { color: #000; font-weight: 600; }
+
+.zone-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.zone-side.right .zone-tags { justify-content: flex-end; }
+
+.tag {
+    padding: 8px 16px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    transition: all 0.3s;
+}
+
+.tag:hover { border-color: var(--teal); color: var(--teal); }
+.tag.teal { border-color: rgba(0,130,161,0.25); color: var(--teal); }
+.tag.light { border-color: rgba(0,165,200,0.25); color: var(--teal-light); }
+
+.zone-period {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+}
+
+.zone-cta {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) translateY(40px);
+    text-align: center;
+    max-width: 560px;
+}
+
+.zone-cta.active {
+    transform: translate(-50%, -50%) translateY(0);
+}
+
+.cta-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 16px;
+}
+
+.cta-title .grad {
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.cta-text {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 36px;
+}
+
+.cta-buttons { display: flex; gap: 14px; justify-content: center; }
+
+.btn {
+    padding: 15px 32px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: inherit;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.3s;
+    cursor: none;
+}
+
+.btn-primary {
+    background: var(--teal);
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 130, 161, 0.25);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover { border-color: var(--teal); color: var(--teal); }
+
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: var(--teal);
+    z-index: 101;
+    width: 0%;
+    transition: width 0.1s;
+}
+
+.zone-marker {
+    position: fixed;
+    right: 48px;
+    bottom: 48px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    z-index: 100;
+}
+
+.zone-marker .num {
+    color: var(--teal);
+    margin-right: 10px;
+    font-weight: 600;
+}
+
+.scroll-hint {
+    position: fixed;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    z-index: 100;
+    opacity: 1;
+    transition: opacity 0.5s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.scroll-hint.hidden { opacity: 0; }
+
+.scroll-line {
+    width: 1px;
+    height: 32px;
+    background: linear-gradient(to bottom, var(--teal), transparent);
+    animation: scrollPulse 2s infinite;
+}
+
+@keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+    50% { opacity: 1; transform: scaleY(1); }
+}
+
+@media (max-width: 768px) {
+    body { cursor: auto; }
+    .cursor, .cursor-dot { display: none; }
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .zone-hero { left: 5vw; right: 5vw; bottom: 10vh; }
+    .zone-side { max-width: 90vw; }
+    .zone-side.left { left: 5vw; }
+    .zone-side.right { right: 5vw; }
+    .zone-marker { right: 24px; bottom: 24px; }
+    .cta-buttons { flex-direction: column; align-items: center; }
+    .corner { width: 32px; height: 32px; }
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+    <div class="loader-text">BSI</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<div class="tech-frame">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <div class="scan-line"></div>
+</div>
+
+<div id="sparkle-container"></div>
+
+<canvas id="webgl"></canvas>
+<div class="progress-bar" id="progressBar"></div>
+
+<nav>
+    <div class="nav-logo"><svg id="bsi-logo" viewBox="0 0 91 31" fill="none" xmlns="http://www.w3.org/2000/svg" height="28"><path d="M51.856 19.7273C51.856 17.5308 51.5628 16.0389 51.0187 15.2515C50.4742 14.4641 49.4697 14.0911 47.9625 14.0911C45.9945 14.0911 44.5293 14.7128 44.5293 15.5832V25.3638C45.4924 25.7368 46.5807 25.9025 47.7949 25.9025C50.977 25.8197 51.6887 25.1981 51.856 19.7273ZM56.2519 11.0243C57.6336 12.6406 58.3036 15.5003 58.3036 19.603C58.3036 23.8718 57.4663 26.8143 55.8332 28.5133C54.2005 30.1712 51.5211 31 47.7949 31C43.9431 31 40.7196 30.5028 38.082 29.508V0.497781H44.5293V9.82244C46.0783 9.03503 47.8787 8.62067 49.8466 8.62067C52.777 8.62067 54.9122 9.40808 56.2519 11.0243Z" fill="#0082A1"/><path d="M77.3949 14.5056C75.1762 13.8839 73.0407 13.5937 71.0731 13.5937C68.8541 13.5937 68.0586 13.8839 68.0586 15.4174C68.0586 16.5363 68.6448 16.8677 71.9521 17.2409C77.1018 17.9039 79.1532 19.5201 79.1532 23.7061C79.1532 29.0523 75.5528 31 69.5659 31C66.6352 31 64.0813 30.6271 61.9462 29.8396L63.202 25.0321C65.2538 25.6125 67.2631 25.9025 69.2728 25.9025C71.9942 25.9025 72.9569 25.5709 72.9569 24.0375C72.9569 22.8356 72.1614 22.4213 68.6866 22.0897C63.872 21.6338 61.8203 20.1832 61.8203 15.8731C61.8203 10.5272 65.3372 8.62067 71.3242 8.62067C74.0038 8.62067 76.4321 8.99359 78.6511 9.78097L77.3949 14.5056Z" fill="#0082A1"/><path d="M90.5827 9.20088V30.4199H84.1354V9.20088H90.5827ZM87.3592 6.38279C84.5123 6.38279 83.7168 5.80271 83.7168 3.0258C83.7168 0.49791 84.5123 0.000512297 87.3592 0.000512297C90.2062 0.000512297 91.0017 0.49791 91.0017 3.0258C91.0017 5.80271 90.2062 6.38279 87.3592 6.38279" fill="#0082A1"/><path d="M8.74163 21.844V21.8436C10.2218 21.7427 10.6619 20.7654 10.6432 20.308C10.602 19.303 10.2478 18.8344 9.6611 18.0082C8.89335 16.9274 7.72447 15.5522 7.44921 13.0082C7.17573 10.479 8.01089 8.07968 9.36889 6.47785C10.5427 5.0931 12.2265 4.31952 14.2382 4.1842C14.4205 4.1719 14.6037 4.16571 14.7828 4.16571C16.7098 4.16596 18.4096 4.83477 19.6987 6.15682C21.1722 7.66805 22.1822 9.92357 22.0976 12.2928C21.9986 15.0604 20.9297 16.5349 20.3051 17.5895C19.814 18.4185 19.59 18.7669 19.6979 19.7269C19.7319 20.0303 20.1407 21.2557 21.3927 21.2557C21.404 21.2557 21.4153 21.2556 21.4266 21.2555L30.2427 20.847V0.496395H0V22.2461C6.82432 21.9312 8.36804 21.8599 8.74163 21.844Z" fill="#FE9915"/><path d="M30.2428 30.4336V22.6735L21.4888 23.0792C19.1997 23.1341 18.0113 21.2192 17.8662 19.929C17.5061 16.723 20.0952 16.7272 20.2559 12.2288C20.3757 8.87765 18.1096 5.75258 14.3631 6.00455C10.3659 6.27343 8.94703 9.72252 9.28161 12.8143C9.71664 16.8358 12.354 17.0505 12.4846 20.2344C12.5409 21.6078 11.412 23.4905 8.86815 23.664C8.89037 23.6624 2.31344 23.9659 0 24.0727V30.4336H30.2428Z" fill="#0082A1"/></svg></div>
+    <div class="nav-links">
+        <a href="#" onclick="scrollToZone(0);return false;">Start</a>
+        <a href="#" onclick="scrollToZone(5);return false;">Experience</a>
+        <a href="#" onclick="scrollToZone(10);return false;">Contact</a>
+    </div>
+</nav>
+
+<!-- Zone 0: Hero -->
+<div class="zone zone-hero active" data-zone="0">
+    <div class="hero-label">Art Director · Hamburg</div>
+    <h1 class="hero-name">JAN<br><span class="outline">LÖNNQVIST</span></h1>
+    <p class="hero-role">10+ years building <strong>brand identity systems, design guidelines, and campaign frameworks</strong> for international companies. From CI/CD development to agency management — the strategic and hands-on craft an Art Director role at BSI demands.</p>
+</div>
+
+<!-- Zone 1: GLS Group -->
+<div class="zone zone-side left" data-zone="1">
+    <div class="zone-label teal">Current Role</div>
+    <div class="zone-period">2024 — Present</div>
+    <h2 class="zone-title">GLS Group</h2>
+    <p class="zone-text">Group Graphic Designer — <span class="hl">brand identity and visual consistency across 40+ countries</span>. Building design guidelines, templates, and systems that ensure uniformity across every channel and market. Exactly the CI/CD discipline this role requires.</p>
+    <div class="zone-tags">
+        <span class="tag teal">40+ Countries</span>
+        <span class="tag teal">Brand Systems</span>
+        <span class="tag">CI/CD</span>
+        <span class="tag">Guidelines</span>
+    </div>
+</div>
+
+<!-- Zone 2: DHL -->
+<div class="zone zone-side right" data-zone="2">
+    <div class="zone-label light">Freelance</div>
+    <div class="zone-period">Feb 2024 — Aug 2024</div>
+    <h2 class="zone-title">DHL Campaign<br>Delivery</h2>
+    <p class="zone-text">Senior Graphic Designer for an agency — campaign systems across <span class="hl">12+ markets and 26 locations</span>. Collaborating with sales and marketing teams on multi-channel campaigns. Launch campaign hit <span class="hl">20% of targeted leads</span> in month one. B2B at scale.</p>
+    <div class="zone-tags">
+        <span class="tag light">12+ Markets</span>
+        <span class="tag light">B2B Campaigns</span>
+        <span class="tag">Multi-channel</span>
+    </div>
+</div>
+
+<!-- Zone 3: Rituals -->
+<div class="zone zone-side left" data-zone="3">
+    <div class="zone-label teal">Full-time</div>
+    <div class="zone-period">Sep 2022 — Feb 2024</div>
+    <h2 class="zone-title">Rituals</h2>
+    <p class="zone-text">Visual Specialist — <span class="hl">campaign design, packaging, print materials, and digital assets</span> across retail. Templates, design systems, and brand guidelines for seasonal campaigns. Maintaining brand consistency from PDFs and presentations through to point-of-sale and web.</p>
+    <div class="zone-tags">
+        <span class="tag teal">Brand Guidelines</span>
+        <span class="tag teal">Templates</span>
+        <span class="tag">Print</span>
+        <span class="tag">Digital</span>
+    </div>
+</div>
+
+<!-- Zone 4: HelloFresh -->
+<div class="zone zone-side right" data-zone="4">
+    <div class="zone-label light">Contract</div>
+    <div class="zone-period">Apr 2022 — Sep 2022</div>
+    <h2 class="zone-title">HelloFresh</h2>
+    <p class="zone-text">Creative / DTP — <span class="hl">led a team of three</span> across Benelux and France. Managing external agencies through briefings and quality reviews. Resource allocation, stakeholder communication, and cross-functional collaboration while maintaining high design standards across all deliverables.</p>
+    <div class="zone-tags">
+        <span class="tag light">Team Lead</span>
+        <span class="tag light">Agency Management</span>
+        <span class="tag">Quality Control</span>
+    </div>
+</div>
+
+<!-- Zone 5: IKEA -->
+<div class="zone zone-side left" data-zone="5">
+    <div class="zone-label teal">In-house</div>
+    <div class="zone-period">Oct 2019 — Sep 2020</div>
+    <h2 class="zone-title">IKEA Group</h2>
+    <p class="zone-text">Graphic Artist in-house — campaign production and brand execution within IKEA's internal creative team. Led the <span class="hl">Luonnollisesti arvokasta</span> sustainability campaign including photography direction. Ensuring brand uniformity across print, digital, and spatial channels.</p>
+    <div class="zone-tags">
+        <span class="tag teal">In-house</span>
+        <span class="tag teal">Photography</span>
+        <span class="tag">Campaigns</span>
+        <span class="tag">Brand Consistency</span>
+    </div>
+</div>
+
+<!-- Zone 6: Valve -->
+<div class="zone zone-side right" data-zone="6">
+    <div class="zone-label light">Freelance</div>
+    <div class="zone-period">Mar 2019 — Sep 2019</div>
+    <h2 class="zone-title">Valve Helsinki</h2>
+    <p class="zone-text"><span class="hl">Art Director</span> — creative direction and brand development at a Helsinki agency. Concept development, visual storytelling, and managing deliverables across multiple client accounts. The agency-side perspective that makes managing external creatives intuitive.</p>
+    <div class="zone-tags">
+        <span class="tag light">Art Direction</span>
+        <span class="tag light">Creative Direction</span>
+        <span class="tag">Agency</span>
+    </div>
+</div>
+
+<!-- Zone 7: Helsinki Agencies -->
+<div class="zone zone-side left" data-zone="7">
+    <div class="zone-label grad">Agency Foundation</div>
+    <div class="zone-period">2013 — 2019</div>
+    <h2 class="zone-title">Helsinki<br>Agencies</h2>
+    <p class="zone-text">Five years across <span class="hl">Planex, Pixmill, Cocomms, Lönnberg, and Multiprint</span>. Brand identities, corporate communications, campaign systems. Deep expertise in <span class="hl">CI/CD development, design systems, and brand guidelines</span> — the established agency track record this role asks for.</p>
+    <div class="zone-tags">
+        <span class="tag teal">Brand Identity</span>
+        <span class="tag light">CI/CD</span>
+        <span class="tag">Design Systems</span>
+        <span class="tag">Corporate</span>
+    </div>
+</div>
+
+<!-- Zone 8: Tools -->
+<div class="zone zone-side right" data-zone="8">
+    <div class="zone-label teal">Tools + Craft</div>
+    <h2 class="zone-title">What I<br>Deliver</h2>
+    <p class="zone-text"><span class="hl">Adobe Creative Cloud</span> — Photoshop, InDesign, Illustrator, After Effects. <span class="hl">PowerPoint</span> template systems and presentation design. Figma for digital experiences. AI-enhanced design workflows. Brand guidelines, design systems, templates, and DAM-ready asset production across every format.</p>
+    <div class="zone-tags">
+        <span class="tag teal">Adobe CC</span>
+        <span class="tag light">PowerPoint</span>
+        <span class="tag teal">Figma</span>
+        <span class="tag light">AI Tools</span>
+        <span class="tag">InDesign</span>
+        <span class="tag">DAM</span>
+    </div>
+</div>
+
+<!-- Zone 9: Why BSI -->
+<div class="zone zone-side left" data-zone="9">
+    <div class="zone-label grad">Why BSI</div>
+    <h2 class="zone-title">Brand as<br>Strategy</h2>
+    <p class="zone-text">BSI is building Europe's leading CX platform — and that ambition deserves a brand identity that matches. A decade of <span class="hl">CI/CD development, design systems, and agency management</span> across international companies. I build the visual frameworks that make brands consistent, scalable, and unmistakable — from PDFs and presentations to digital experiences and print.</p>
+</div>
+
+<!-- Zone 10: CTA -->
+<div class="zone zone-cta" data-zone="10">
+    <h2 class="cta-title">Let's Build<br><span class="grad">What's Next</span></h2>
+    <p class="cta-text">Ready to bring brand-system thinking, hands-on craft, and international experience to BSI's creative team in Hamburg.</p>
+    <div class="cta-buttons">
+        <a href="https://definitelynotjan.github.io/Portfolio/" target="_blank" class="btn btn-primary">View Portfolio</a>
+        <a href="mailto:jan.lonnqvist@windowslive.com" class="btn btn-secondary">Get in Touch</a>
+    </div>
+</div>
+
+<div class="zone-marker"><span class="num">01</span><span id="zoneLabel">START</span></div>
+<div class="scroll-hint" id="scrollHint">Scroll<div class="scroll-line"></div></div>
+
+<div id="scroll-spacer"></div>
+
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+
+const isMobile = /Mobi|Android/i.test(navigator.userAgent) || window.innerWidth < 768;
+
+const cursorEl = document.getElementById('cursor');
+const cursorDot = document.getElementById('cursorDot');
+let mouseX = innerWidth / 2, mouseY = innerHeight / 2;
+let cursorX = mouseX, cursorY = mouseY;
+
+document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+document.querySelectorAll('a, .btn').forEach(el => {
+    el.addEventListener('mouseenter', () => cursorEl.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursorEl.classList.remove('hover'));
+});
+
+setTimeout(() => document.getElementById('loader').classList.add('done'), 2200);
+
+const sparkleContainer = document.getElementById('sparkle-container');
+const sparkleEls = [];
+for (let i = 0; i < 30; i++) {
+    const s = document.createElement('div');
+    s.className = 'data-sparkle';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    sparkleContainer.appendChild(s);
+    sparkleEls.push(s);
+}
+setInterval(() => {
+    const count = 1 + Math.floor(Math.random() * 2);
+    for (let i = 0; i < count; i++) {
+        const s = sparkleEls[Math.floor(Math.random() * sparkleEls.length)];
+        s.classList.add('on');
+        setTimeout(() => s.classList.remove('on'), 60 + Math.random() * 100);
+    }
+}, 300 + Math.random() * 500);
+
+// ── THREE.JS ──
+const canvas = document.getElementById('webgl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0xffffff);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0xffffff, 0.008);
+
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 1000);
+camera.position.set(0, 0, 18);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloomPass = new UnrealBloomPass(
+    new THREE.Vector2(innerWidth, innerHeight),
+    0.15, 0.2, 0.9
+);
+composer.addPass(bloomPass);
+
+// ── ENVIRONMENT MAP ──
+const pmremGenerator = new THREE.PMREMGenerator(renderer);
+const envScene = new THREE.Scene();
+const envGeo = new THREE.IcosahedronGeometry(100, 4);
+const envMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    uniforms: {},
+    vertexShader: `
+        varying vec3 vWorldPos;
+        void main() {
+            vWorldPos = position;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+    `,
+    fragmentShader: `
+        varying vec3 vWorldPos;
+        void main() {
+            vec3 dir = normalize(vWorldPos);
+            float t = dir.y * 0.5 + 0.5;
+            vec3 col = mix(vec3(0.85, 0.9, 0.92), vec3(1.0, 1.0, 1.0), t);
+            float s1 = smoothstep(0.85, 1.0, dot(dir, normalize(vec3(1.0, 0.8, -0.5))));
+            float s2 = smoothstep(0.88, 1.0, dot(dir, normalize(vec3(-0.8, 0.3, 0.7))));
+            float s3 = smoothstep(0.9, 1.0, dot(dir, normalize(vec3(0.2, -0.9, 0.3))));
+            col += vec3(0.0, 0.51, 0.63) * s1 * 0.15;
+            col += vec3(0.0, 0.65, 0.78) * s2 * 0.1;
+            col += vec3(1.0, 1.0, 1.0) * s3 * 0.2;
+            gl_FragColor = vec4(col, 1.0);
+        }
+    `
+});
+envScene.add(new THREE.Mesh(envGeo, envMat));
+const envMap = pmremGenerator.fromScene(envScene, 0.04).texture;
+scene.environment = envMap;
+
+// ── BSI LOGO (3D EXTRUDED) ──
+const svgLoader = new SVGLoader();
+const bsiSvg = document.getElementById('bsi-logo').outerHTML;
+const svgData = svgLoader.parse(bsiSvg);
+
+const extrudeSettings = {
+    depth: 12,
+    bevelEnabled: true,
+    bevelThickness: 1.0,
+    bevelSize: 0.6,
+    bevelSegments: 3,
+    curveSegments: 10,
+};
+
+const tealMat = new THREE.MeshPhysicalMaterial({
+    color: 0x0082a1,
+    emissive: 0x003344,
+    emissiveIntensity: 0.15,
+    metalness: 0.3,
+    roughness: 0.25,
+    envMap: envMap,
+    envMapIntensity: 0.8,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.08,
+    side: THREE.DoubleSide,
+});
+
+const orangeMat = new THREE.MeshPhysicalMaterial({
+    color: 0xFE9915,
+    emissive: 0x553300,
+    emissiveIntensity: 0.15,
+    metalness: 0.3,
+    roughness: 0.25,
+    envMap: envMap,
+    envMapIntensity: 0.8,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.08,
+    side: THREE.DoubleSide,
+});
+
+const logoInner = new THREE.Group();
+svgData.paths.forEach(path => {
+    const fillColor = path.userData.style.fill;
+    const mat = (fillColor && fillColor.toLowerCase() === '#fe9915') ? orangeMat : tealMat;
+    SVGLoader.createShapes(path).forEach(shape => {
+        const geo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+        geo.computeVertexNormals();
+        logoInner.add(new THREE.Mesh(geo, mat));
+    });
+});
+
+const logoBox = new THREE.Box3().setFromObject(logoInner);
+const logoCenter = logoBox.getCenter(new THREE.Vector3());
+const logoSize = logoBox.getSize(new THREE.Vector3());
+logoInner.position.set(-logoCenter.x, -logoCenter.y, -logoCenter.z);
+
+const logoMesh = new THREE.Group();
+logoMesh.add(logoInner);
+const sc = 12 / Math.max(logoSize.x, logoSize.y);
+logoMesh.scale.set(sc, -sc, sc);
+scene.add(logoMesh);
+
+// ── FLOATING PARTICLES ──
+const particleCount = 150;
+const pGeo = new THREE.BufferGeometry();
+const pPos = new Float32Array(particleCount * 3);
+const pBasePos = [];
+
+for (let i = 0; i < particleCount; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    const r = 6 + Math.random() * 18;
+    pPos[i*3] = r * Math.sin(phi) * Math.cos(theta);
+    pPos[i*3+1] = r * Math.sin(phi) * Math.sin(theta);
+    pPos[i*3+2] = r * Math.cos(phi);
+    pBasePos.push({ x: pPos[i*3], y: pPos[i*3+1], z: pPos[i*3+2] });
+}
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+
+const pCanvas = document.createElement('canvas');
+pCanvas.width = 32; pCanvas.height = 32;
+const pCtx = pCanvas.getContext('2d');
+const pGrad = pCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
+pGrad.addColorStop(0, 'rgba(255,255,255,1)');
+pGrad.addColorStop(0.4, 'rgba(255,255,255,0.4)');
+pGrad.addColorStop(1, 'rgba(255,255,255,0)');
+pCtx.fillStyle = pGrad;
+pCtx.fillRect(0, 0, 32, 32);
+
+const pMat = new THREE.PointsMaterial({
+    size: 0.1, map: new THREE.CanvasTexture(pCanvas), color: 0x0082a1,
+    transparent: true, opacity: 0.3,
+    blending: THREE.NormalBlending, depthWrite: false, sizeAttenuation: true
+});
+scene.add(new THREE.Points(pGeo, pMat));
+
+// ── GRID FLOOR ──
+const gridHelper = new THREE.GridHelper(60, 40, 0xe0eaed, 0xf0f5f7);
+gridHelper.position.y = -8;
+gridHelper.material.transparent = true;
+gridHelper.material.opacity = 0.5;
+scene.add(gridHelper);
+
+// ── LIGHTING ──
+scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+
+const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
+keyLight.position.set(8, 15, 10);
+scene.add(keyLight);
+
+const tealLight = new THREE.PointLight(0x0082a1, 1.0, 40);
+tealLight.position.set(-8, 5, 8);
+scene.add(tealLight);
+
+const accentLight = new THREE.PointLight(0x00a5c8, 0.6, 40);
+accentLight.position.set(8, -5, -6);
+scene.add(accentLight);
+
+const rimLight = new THREE.DirectionalLight(0xffffff, 0.5);
+rimLight.position.set(-5, -3, -10);
+scene.add(rimLight);
+
+const flashLight = new THREE.PointLight(0xffffff, 0, 50);
+flashLight.position.set(0, 8, 12);
+scene.add(flashLight);
+
+// ── SCROLL ──
+let scroll = 0, targetScroll = 0;
+const scrollHeight = document.getElementById('scroll-spacer').offsetHeight - innerHeight;
+
+const zones = document.querySelectorAll('.zone');
+const zoneLabel = document.getElementById('zoneLabel');
+const scrollHint = document.getElementById('scrollHint');
+const progressBar = document.getElementById('progressBar');
+
+const zoneNames = ['START', 'GLS GROUP', 'DHL', 'RITUALS', 'HELLOFRESH', 'IKEA', 'VALVE', 'HELSINKI', 'CRAFT', 'WHY BSI', 'CONNECT'];
+const zoneThresholds = [0, 0.07, 0.15, 0.24, 0.33, 0.42, 0.51, 0.60, 0.69, 0.79, 0.90];
+
+let currentZone = 0;
+
+window.addEventListener('scroll', () => {
+    targetScroll = scrollY / scrollHeight;
+}, { passive: true });
+
+window.scrollToZone = function(index) {
+    window.scrollTo({ top: zoneThresholds[index] * scrollHeight, behavior: 'smooth' });
+};
+
+// ── ANIMATION ──
+let prevTime = performance.now() / 1000;
+let elapsed = 0;
+let flashCooldown = 0;
+
+function animate() {
+    requestAnimationFrame(animate);
+    const now = performance.now() / 1000;
+    const dt = now - prevTime;
+    prevTime = now;
+    elapsed += dt;
+    const time = elapsed;
+
+    scroll += (targetScroll - scroll) * 0.06;
+
+    if (!isMobile) {
+        cursorX += (mouseX - cursorX) * 0.1;
+        cursorY += (mouseY - cursorY) * 0.1;
+        cursorEl.style.left = cursorX + 'px';
+        cursorEl.style.top = cursorY + 'px';
+        cursorDot.style.left = mouseX + 'px';
+        cursorDot.style.top = mouseY + 'px';
+    }
+
+    progressBar.style.width = (scroll * 100) + '%';
+
+    let newZone = 0;
+    for (let i = zoneThresholds.length - 1; i >= 0; i--) {
+        if (scroll >= zoneThresholds[i] - 0.03) { newZone = i; break; }
+    }
+    if (newZone !== currentZone) {
+        currentZone = newZone;
+        zoneLabel.textContent = zoneNames[currentZone];
+    }
+    zones.forEach((zone, i) => zone.classList.toggle('active', i === currentZone));
+    scrollHint.classList.toggle('hidden', scroll > 0.03);
+    document.querySelector('.zone-marker .num').textContent = String(currentZone + 1).padStart(2, '0');
+
+    // Logo rotation + float
+    logoMesh.rotation.y = time * 0.12 + scroll * Math.PI * 2;
+    logoMesh.rotation.x = Math.sin(time * 0.1) * 0.06 + scroll * 0.3;
+    logoMesh.rotation.z = Math.cos(time * 0.07) * 0.03;
+    logoMesh.position.y = Math.sin(time * 0.35) * 0.2;
+    logoMesh.position.x = Math.sin(time * 0.12) * 0.15;
+
+    tealMat.emissiveIntensity = 0.15 + Math.sin(time * 0.8) * 0.05;
+    orangeMat.emissiveIntensity = 0.15 + Math.sin(time * 0.8 + 1) * 0.05;
+
+    gridHelper.position.z = scroll * -10;
+
+    const pArr = pGeo.attributes.position.array;
+    for (let i = 0; i < particleCount; i++) {
+        const idx = i*3, bp = pBasePos[i];
+        pArr[idx] = bp.x + Math.sin(time*0.2+i*0.5)*0.5;
+        pArr[idx+1] = bp.y + Math.cos(time*0.15+i*0.3)*0.4;
+        pArr[idx+2] = bp.z + Math.sin(time*0.1+i*0.2)*0.3;
+    }
+    pGeo.attributes.position.needsUpdate = true;
+
+    flashCooldown -= dt;
+    if (flashCooldown <= 0 && Math.random() < 0.02) {
+        flashLight.intensity = 1.5 + Math.random() * 1;
+        const angle = Math.random() * Math.PI * 2;
+        flashLight.position.set(Math.cos(angle)*12, 5+Math.random()*6, Math.sin(angle)*12);
+        flashCooldown = 0.4 + Math.random() * 0.8;
+    }
+    flashLight.intensity *= 0.9;
+
+    tealLight.intensity = 1.0 + Math.sin(time * 0.5) * 0.2;
+    accentLight.intensity = 0.6 + Math.cos(time * 0.4) * 0.1;
+
+    const mx = (mouseX / innerWidth - 0.5) * 2;
+    const my = (mouseY / innerHeight - 0.5) * -2;
+
+    const camAngle = scroll * Math.PI * 4;
+    const camRadius = 14 + Math.sin(scroll * Math.PI * 3) * 4;
+    const camHeight = Math.sin(scroll * Math.PI * 2.5) * 6
+                    + Math.cos(scroll * Math.PI * 4) * 3;
+
+    camera.position.x = Math.sin(camAngle) * camRadius + mx * 1.5;
+    camera.position.y = camHeight + my * 1.0;
+    camera.position.z = Math.cos(camAngle) * camRadius;
+
+    const lookOffX = Math.sin(scroll * Math.PI * 3) * 5;
+    const lookOffY = Math.cos(scroll * Math.PI * 2) * 3;
+    camera.lookAt(
+        logoMesh.position.x + lookOffX,
+        logoMesh.position.y + lookOffY,
+        logoMesh.position.z
+    );
+    camera.rotateZ(Math.sin(scroll * Math.PI * 2.5) * 0.04);
+
+    composer.render();
+}
+
+animate();
+
+window.addEventListener('resize', () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+    composer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>
